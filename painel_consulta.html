@@ -266,19 +266,30 @@
         const CLOUD_CONFIG_KEY = 'controle_patio_ml_cloud_cfg';
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'controle-patio-ml';
 
+        // Configuração padrão embutida do projeto Firebase (chegadasmeli)
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCtmlbH1b4fU9WZ_20BODAU8zzeOrwFCps",
+            authDomain: "chegadasmeli.firebaseapp.com",
+            projectId: "chegadasmeli",
+            storageBucket: "chegadasmeli.firebasestorage.app",
+            messagingSenderId: "475485072703",
+            appId: "1:475485072703:web:11909448be7f24b7c0f78a",
+            measurementId: "G-NJ2YQH0RQX"
+        };
+
         function getResolvedFirebaseConfig() {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                try {
-                    return JSON.parse(__firebase_config);
-                } catch (e) {}
-            }
             const saved = localStorage.getItem(CLOUD_CONFIG_KEY);
             if (saved) {
                 try {
                     return JSON.parse(saved);
                 } catch (e) {}
             }
-            return null;
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    return JSON.parse(__firebase_config);
+                } catch (e) {}
+            }
+            return DEFAULT_FIREBASE_CONFIG;
         }
 
         function loadLocalRecords() {
